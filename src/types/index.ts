@@ -39,15 +39,6 @@ export type ToolName =
   | 'Length'
   | 'Angle'
   | 'Probe'
-  | 'RectangleROI'
-  | 'EllipticalROI'
-  | 'ArrowAnnotate'
-
-export interface ViewportState {
-  id: string
-  seriesInstanceUid: string | null
-  orientation: 'axial' | 'coronal' | 'sagittal'
-}
 
 export type LoadingPhase = 'idle' | 'reading' | 'parsing' | 'grouping' | 'rendering' | 'done'
 
@@ -55,7 +46,6 @@ export interface LoadingState {
   phase: LoadingPhase
   filesRead: number
   totalFiles: number
-  currentFile?: string
 }
 
 export interface WindowLevelPreset {

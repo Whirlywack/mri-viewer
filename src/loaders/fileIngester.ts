@@ -1,7 +1,6 @@
 import { classifyFiles } from './formatDetector'
 import { loadDicomFiles } from './dicomLoader'
 import { useViewerStore } from '@/store'
-import type { DicomStudy } from '@/types'
 
 async function traverseFileTree(entry: FileSystemEntry): Promise<File[]> {
   if (entry.isFile) {
@@ -92,10 +91,7 @@ async function ingestFiles(files: File[]): Promise<void> {
   // Classify files by format
   const classified = classifyFiles(files)
 
-  // Handle DICOM files (including DICOMDIR)
   const dicomFiles = classified.get('dicom') || []
-  const dicomdirFiles = classified.get('dicomdir') || []
-  const allDicom = [...dicomFiles, ...dicomdirFiles.flatMap(() => dicomFiles)]
 
   if (dicomFiles.length > 0) {
     store.setLoading({ phase: 'grouping', totalFiles: dicomFiles.length })

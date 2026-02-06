@@ -22,6 +22,7 @@ import { useViewerStore } from '@/store'
 import { setActiveToolInGroup } from '@/core/toolGroups'
 import { getRenderingEngine } from '@/core/rendering'
 import { VIEWPORT_IDS, WL_PRESETS } from '@/core/constants'
+import { resetViewport, toggleFullscreen } from '@/core/viewportActions'
 import type { ToolName, LayoutType } from '@/types'
 import { useState, useRef, useEffect } from 'react'
 
@@ -84,17 +85,7 @@ export function Toolbar() {
     setActiveToolInGroup(tool)
   }
 
-  const handleReset = () => {
-    try {
-      const engine = getRenderingEngine()
-      const viewport = engine.getStackViewport(VIEWPORT_IDS.main)
-      if (viewport) {
-        viewport.resetCamera()
-        viewport.resetProperties()
-        viewport.render()
-      }
-    } catch { /* ignore */ }
-  }
+  const handleReset = () => resetViewport(VIEWPORT_IDS.main)
 
   const handleScreenshot = () => {
     try {
@@ -110,13 +101,7 @@ export function Toolbar() {
     } catch { /* ignore */ }
   }
 
-  const handleFullscreen = () => {
-    if (document.fullscreenElement) {
-      document.exitFullscreen()
-    } else {
-      document.documentElement.requestFullscreen()
-    }
-  }
+  const handleFullscreen = toggleFullscreen
 
   const applyWLPreset = (ww: number, wl: number) => {
     try {

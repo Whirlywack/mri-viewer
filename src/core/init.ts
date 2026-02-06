@@ -9,9 +9,6 @@ import {
   LengthTool,
   AngleTool,
   ProbeTool,
-  RectangleROITool,
-  EllipticalROITool,
-  ArrowAnnotateTool,
 } from '@cornerstonejs/tools'
 import { CACHE_SIZE_BYTES } from './constants'
 
@@ -47,9 +44,6 @@ export async function initializeCornerstone(): Promise<void> {
     LengthTool,
     AngleTool,
     ProbeTool,
-    RectangleROITool,
-    EllipticalROITool,
-    ArrowAnnotateTool,
   ]
 
   for (const tool of tools) {

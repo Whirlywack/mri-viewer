@@ -22,7 +22,6 @@ interface ViewerStore {
   // UI
   mode: ViewMode
   leftPanelOpen: boolean
-  rightPanelOpen: boolean
   metadataPanelOpen: boolean
 
   // Loading
@@ -30,7 +29,6 @@ interface ViewerStore {
   hasLoadedFiles: boolean
 
   // Actions
-  setStudies: (studies: DicomStudy[]) => void
   addStudy: (study: DicomStudy) => void
   setActiveStudy: (uid: string) => void
   setActiveSeries: (uid: string) => void
@@ -39,7 +37,6 @@ interface ViewerStore {
   setMode: (mode: ViewMode) => void
   toggleMode: () => void
   toggleLeftPanel: () => void
-  toggleRightPanel: () => void
   toggleMetadataPanel: () => void
   setLoading: (loading: Partial<LoadingState>) => void
   setHasLoadedFiles: (loaded: boolean) => void
@@ -60,12 +57,9 @@ export const useViewerStore = create<ViewerStore>((set, get) => ({
   activeTool: 'StackScroll',
   mode: 'consumer',
   leftPanelOpen: true,
-  rightPanelOpen: false,
   metadataPanelOpen: false,
   loading: initialLoadingState,
   hasLoadedFiles: false,
-
-  setStudies: (studies) => set({ studies }),
 
   addStudy: (study) =>
     set((state) => ({
@@ -100,9 +94,6 @@ export const useViewerStore = create<ViewerStore>((set, get) => ({
 
   toggleLeftPanel: () =>
     set((state) => ({ leftPanelOpen: !state.leftPanelOpen })),
-
-  toggleRightPanel: () =>
-    set((state) => ({ rightPanelOpen: !state.rightPanelOpen })),
 
   toggleMetadataPanel: () =>
     set((state) => ({ metadataPanelOpen: !state.metadataPanelOpen })),

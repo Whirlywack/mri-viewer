@@ -4,9 +4,6 @@ export const RENDERING_ENGINE_ID = 'mriViewerRenderingEngine'
 
 export const VIEWPORT_IDS = {
   main: 'viewport-main',
-  secondary: 'viewport-secondary',
-  tertiary: 'viewport-tertiary',
-  quaternary: 'viewport-quaternary',
 } as const
 
 export const TOOL_GROUP_ID = 'mriViewerToolGroup'
@@ -39,4 +36,7 @@ export const NON_MEDICAL_EXTENSIONS = new Set([
   '.exe', '.dll', '.bat', '.cmd', '.inf', '.ini', '.xml', '.txt',
   '.dat', '.lic', '.jpg', '.png', '.gif', '.bmp', '.ico', '.log',
   '.radiantlic', '.ds_store',
+  '.js', '.ts', '.html', '.css', '.json', '.md', '.yaml', '.yml',
+  '.svg', '.pdf', '.doc', '.docx', '.xls', '.xlsx', '.zip', '.tar',
+  '.gz', '.rar', '.mp3', '.mp4', '.wav', '.avi', '.mov',
 ])

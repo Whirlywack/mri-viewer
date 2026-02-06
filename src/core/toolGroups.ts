@@ -19,9 +19,6 @@ export function getOrCreateToolGroup() {
     'Length',
     'Angle',
     'Probe',
-    'RectangleROI',
-    'EllipticalROI',
-    'ArrowAnnotate',
   ]
 
   for (const name of toolNames) {

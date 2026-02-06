@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { useViewerStore } from '@/store'
 import { setActiveToolInGroup } from '@/core/toolGroups'
-import { getRenderingEngine } from '@/core/rendering'
-import { VIEWPORT_IDS, KEYBOARD_SHORTCUTS } from '@/core/constants'
+import { KEYBOARD_SHORTCUTS, VIEWPORT_IDS } from '@/core/constants'
+import { resetViewport, toggleFullscreen } from '@/core/viewportActions'
 import type { ToolName } from '@/types'
 
 export function useKeyboardShortcuts() {
@@ -10,7 +10,6 @@ export function useKeyboardShortcuts() {
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore if user is typing in an input
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement
@@ -26,28 +25,15 @@ export function useKeyboardShortcuts() {
       e.preventDefault()
 
       if (action === 'Reset') {
-        try {
-          const engine = getRenderingEngine()
-          const viewport = engine.getStackViewport(VIEWPORT_IDS.main)
-          if (viewport) {
-            viewport.resetCamera()
-            viewport.resetProperties()
-            viewport.render()
-          }
-        } catch { /* ignore */ }
+        resetViewport(VIEWPORT_IDS.main)
         return
       }
 
       if (action === 'Fullscreen') {
-        if (document.fullscreenElement) {
-          document.exitFullscreen()
-        } else {
-          document.documentElement.requestFullscreen()
-        }
+        toggleFullscreen()
         return
       }
 
-      // Tool activation
       const toolName = action as ToolName
       setActiveTool(toolName)
       setActiveToolInGroup(toolName)

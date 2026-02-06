@@ -1,7 +1,7 @@
 import { useRef, useEffect } from 'react'
 import { getRenderingEngine } from '@/core/rendering'
 import { addViewportToToolGroup } from '@/core/toolGroups'
-import { Enums } from '@cornerstonejs/core'
+import { Enums, eventTarget } from '@cornerstonejs/core'
 import { ViewportOverlay } from './ViewportOverlay'
 
 interface ViewportContainerProps {
@@ -47,21 +47,31 @@ export function ViewportContainer({
       viewport.setStack(imageIds, middleIndex).then(() => {
         if (cancelled) return
         viewport.render()
-        // The first render may produce a black frame if pixel data hasn't been
-        // decoded yet. Schedule follow-up renders to guarantee display.
-        const retries = [150, 500, 1500]
-        for (const delay of retries) {
-          setTimeout(() => {
-            if (!cancelled) {
-              try { viewport.render() } catch { /* destroyed */ }
-            }
-          }, delay)
-        }
       }).catch(() => { /* viewport may have been destroyed */ })
     }
 
+    // Re-render once when the first image finishes loading. This handles
+    // the case where setStack resolves before pixel data is decoded.
+    const onImageLoaded = (evt: any) => {
+      if (cancelled) return
+      const loadedImageId = evt.detail?.image?.imageId
+      if (!loadedImageId || !imageIds.includes(loadedImageId)) return
+      eventTarget.removeEventListener(Enums.Events.IMAGE_LOADED, onImageLoaded)
+      try { engine.getStackViewport(viewportId)?.render() } catch { /* destroyed */ }
+    }
+    eventTarget.addEventListener(Enums.Events.IMAGE_LOADED, onImageLoaded)
+
+    // Safety net: if IMAGE_LOADED never fires, render after 2s
+    const safetyTimeout = setTimeout(() => {
+      if (!cancelled) {
+        try { engine.getStackViewport(viewportId)?.render() } catch { /* destroyed */ }
+      }
+    }, 2000)
+
     return () => {
       cancelled = true
+      eventTarget.removeEventListener(Enums.Events.IMAGE_LOADED, onImageLoaded)
+      clearTimeout(safetyTimeout)
       if (enabledRef.current) {
         try {
           engine.disableElement(viewportId)
